@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stretch Flow - Stretching Workout App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>Stretch Flow</h1>
+            <p class="tagline">Your personal stretching companion</p>
+        </header>
+
+        <!-- Main Navigation -->
+        <nav class="main-nav">
+            <button class="nav-btn active" data-view="flows">Flows</button>
+            <button class="nav-btn" data-view="library">Stretch Library</button>
+            <button class="nav-btn" data-view="create">Create Flow</button>
+        </nav>
+
+        <!-- Flows View -->
+        <section id="flows-view" class="view active">
+            <h2>Choose a Flow</h2>
+            <div id="flows-list" class="flows-grid">
+                <!-- Flows will be dynamically populated -->
+            </div>
+        </section>
+
+        <!-- Stretch Library View -->
+        <section id="library-view" class="view">
+            <h2>Stretch Library</h2>
+            <div id="stretch-library" class="stretch-list">
+                <!-- Stretches will be dynamically populated -->
+            </div>
+        </section>
+
+        <!-- Create/Edit Flow View -->
+        <section id="create-view" class="view">
+            <h2 id="create-view-title">Create New Flow</h2>
+            <form id="flow-form">
+                <div class="form-group">
+                    <label for="flow-name">Flow Name</label>
+                    <input type="text" id="flow-name" placeholder="e.g., Morning Stretch" required>
+                </div>
+                <div class="form-group">
+                    <label for="flow-description">Description</label>
+                    <input type="text" id="flow-description" placeholder="e.g., Wake up your body">
+                </div>
+                <div class="form-group">
+                    <label>Add Stretches</label>
+                    <div id="available-stretches" class="available-stretches">
+                        <!-- Available stretches will be populated -->
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Selected Stretches</label>
+                    <div id="selected-stretches" class="selected-stretches">
+                        <p class="empty-message">No stretches added yet. Click stretches above to add them.</p>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Flow</button>
+                    <button type="button" class="btn btn-secondary" id="cancel-flow">Cancel</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Workout Session View -->
+        <section id="workout-view" class="view">
+            <div class="workout-header">
+                <button class="btn-back" id="exit-workout">&larr; Exit</button>
+                <h2 id="workout-flow-name">Workout</h2>
+            </div>
+            <div class="workout-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="workout-progress"></div>
+                </div>
+                <span id="progress-text">1 / 5</span>
+            </div>
+            <div class="current-stretch">
+                <h3 id="current-stretch-name">Hamstring Stretch</h3>
+                <p id="current-stretch-description">Hold your leg straight and lean forward</p>
+                <div class="timer-display">
+                    <span id="timer-value">30</span>
+                    <span class="timer-label">seconds</span>
+                </div>
+                <div class="timer-controls">
+                    <button class="btn btn-timer" id="timer-decrease">-5s</button>
+                    <button class="btn btn-primary btn-large" id="timer-toggle">Start</button>
+                    <button class="btn btn-timer" id="timer-increase">+5s</button>
+                </div>
+            </div>
+            <div class="workout-navigation">
+                <button class="btn btn-secondary" id="prev-stretch" disabled>Previous</button>
+                <button class="btn btn-secondary" id="skip-stretch">Skip</button>
+                <button class="btn btn-primary" id="next-stretch">Next</button>
+            </div>
+        </section>
+
+        <!-- Workout Complete View -->
+        <section id="complete-view" class="view">
+            <div class="complete-content">
+                <div class="complete-icon">&#10003;</div>
+                <h2>Great Job!</h2>
+                <p>You completed <span id="complete-flow-name">your workout</span></p>
+                <div class="complete-stats">
+                    <div class="stat">
+                        <span class="stat-value" id="complete-stretches">0</span>
+                        <span class="stat-label">Stretches</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="complete-time">0:00</span>
+                        <span class="stat-label">Total Time</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-large" id="back-to-flows">Back to Flows</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
